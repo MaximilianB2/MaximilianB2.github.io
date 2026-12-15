@@ -1,24 +1,91 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-accent="ember">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maximilian Bloor — RL, BO, PSE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=10">
+<title>Maximilian Bloor</title>
+<meta name="description" content="Maximilian Bloor — PhD candidate at Imperial College London working on reinforcement learning, Bayesian optimization and process systems engineering.">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; }
+  a { text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 64px 32px; display: flex; gap: 56px; }
+  header { flex: 0 0 220px; position: sticky; top: 64px; align-self: flex-start; }
+  header img { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; display: block; }
+  header p { margin: 0; } .links { list-style: none; padding: 0; margin: 16px 0 0; line-height: 1.8; }
+  main { flex: 1; min-width: 0; } main p { margin: 0 0 14px; } section + section { margin-top: 44px; }
+  .pubs, .news { list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 720px) { .wrap { flex-direction: column; gap: 32px; padding: 40px 20px; }
+    header { position: static; text-align: center; flex: none; } header img { margin: 0 auto; width: 128px; height: 128px; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; } }
+
+  :root { --ink:#1f2328; --muted:#636c76; --accent:#b509ac; --rule:#e6e6e6; --bg:#fff; --badge:#f3e6f2; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6e6e6; --muted:#9aa4ae; --accent:#e36ed9; --rule:#333; --bg:#1c1c1d; --badge:#3a2438; } }
+  body { background:var(--bg); color:var(--ink); font:16px/1.65 Roboto, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  a { color:var(--accent); }
+  header h1 { font-size:1.7rem; font-weight:300; margin:20px 0 4px; } header h1 b { font-weight:700; } header p { color:var(--muted); font-size:.95rem; }
+  h2 { font-size:1.3rem; font-weight:600; margin:0 0 14px; color:var(--accent); }
+  .news li { display:flex; gap:20px; padding:6px 0; border-bottom:1px solid var(--rule); font-size:.95rem; }
+  .news .d { flex:0 0 76px; color:var(--muted); font-weight:600; }
+  .pubs li { display:flex; gap:16px; margin-bottom:18px; }
+  .badge { flex:0 0 74px; height:fit-content; text-align:center; font-size:.72rem; font-weight:700; letter-spacing:.03em;
+           color:var(--accent); background:var(--badge); border-radius:4px; padding:3px 0; margin-top:3px; }
+  .pubs .t { font-weight:600; display:block; } .pubs .a { display:block; color:var(--muted); font-size:.92rem; }
+  .pubs .v { font-style:italic; color:var(--muted); font-size:.92rem; }
+  .pl { font-size:.78rem; border:1px solid var(--accent); border-radius:4px; padding:0 6px; margin-left:8px; }
+  .pl:hover { background:var(--accent); color:var(--bg); text-decoration:none; }
+  footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
+</style>
 </head>
-<body data-layout="v1">
-  <div id="root"></div>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/max.jpg" alt="Maximilian Bloor">
+    <h1>Maximilian Bloor</h1>
+    <p>PhD Candidate<br>Imperial College London</p>
+    <ul class="links">
+      <li><a href="mailto:max.bloor@gmail.com">max.bloor@gmail.com</a></li>
+      <li><a href="https://scholar.google.com/citations?user=CfxSo7IAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="uploads/cv_file-1776519300473.pdf">CV</a></li>
+      <li><a href="https://github.com/MaximilianB2">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/maximilian-bloor">LinkedIn</a></li>
+    </ul>
+  </header>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <main>
+    <section>
+      <h2>About Me</h2>
+      <p>
+        I'm a PhD candidate in Chemical Engineering &amp; Computer Science at Imperial College London,
+        working on reinforcement learning, Bayesian optimization and process systems engineering.
+        My work sits between RL theory and the messier job of getting those ideas to survive a real
+        industrial plant.
+      </p>
+      <p>
+        My thesis, <em>Control and Optimisation of Uncertain Chemical Processes</em>, is advised by
+        <a href="https://www.optimlpse.co.uk/">Dr. Antonio del Rio-Chanona</a> and
+        <a href="https://www.doc.ic.ac.uk/~ctsay/group/">Dr. Calvin Tsay</a>.
+        I also maintain <a href="https://github.com/MaximilianB2/pc-gym">PC-Gym</a>, an open-source
+        library for benchmarking RL on process-control problems.
+      </p>
+      <p>
+        Previously I did an MSc (Distinction) at Imperial and a BEng (1st) at Edinburgh, with research
+        stints at Secondmind (batch Bayesian optimization), CrossnoKaye (offline RL for refrigeration)
+        and the Alberta Machine Intelligence Institute (model-based RL for demand response).
+      </p>
+    </section>
 
-  <script type="text/babel" src="content.jsx"></script>
-  <script type="text/babel" src="landscape.jsx"></script>
-  <script type="text/babel" src="sections.jsx"></script>
-  <script type="text/babel" src="app.jsx"></script>
+    <section>
+      <h2>News</h2>
+      <ul class="news"><li><span class="d">Jan 2026</span><span>Talk on GP Q-learning at the Control &amp; Optimization Seminar, Imperial.</span></li><li><span class="d">Nov 2025</span><span>Oral on control-informed RL and poster on GP Q-learning at AIChE, Boston.</span></li><li><span class="d">Aug 2025</span><span>Presented GP Q-learning at the Reinforcement Learning Conference, Edmonton.</span></li><li><span class="d">Jul 2025</span><span>Two papers at ESCAPE35, Ghent.</span></li></ul>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <ul class="pubs"><li><span class="badge">C&amp;CE</span><div><span class="t">A Survey and Tutorial of Reinforcement Learning Methods in Process Systems Engineering</span><span class="a"><b>M. Bloor</b>, M. Mowbray, E. A. del Rio-Chanona, C. Tsay</span><span class="v">Computers &amp; Chemical Engineering, 2025</span></div></li><li><span class="badge">I&amp;ECR</span><div><span class="t">Control-Informed Reinforcement Learning for Chemical Processes</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Industrial &amp; Engineering Chemistry Research, 2025</span></div></li><li><span class="badge">C&amp;CE</span><div><span class="t">PC-Gym: Benchmark Environments for Process Control Problems</span><span class="a"><b>M. Bloor</b>, J. Torraca, I. O. Sandoval, A. Ahmed, M. White, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Computers &amp; Chemical Engineering, 2025</span> <a class="pl" href="https://github.com/MaximilianB2/pc-gym">code</a></div></li><li><span class="badge">RLC</span><div><span class="t">Gaussian Process Q-Learning for Finite-Horizon Markov Decision Processes</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Reinforcement Learning Conference, 2025</span></div></li><li><span class="badge">DYCOPS</span><div><span class="t">Hierarchical RL-MPC for Demand Response Scheduling</span><span class="a"><b>M. Bloor</b>, E. A. del Rio-Chanona, C. Tsay</span><span class="v">IFAC-PapersOnLine (DYCOPS), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">A Subset Selection Strategy for Gaussian Process Q-Learning of Process Optimization and Control</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">MORL4PC: Multi-Objective Reinforcement Learning for Process Control</span><span class="a">N. Kotecha, <b>M. Bloor</b>, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">Hierarchical Reinforcement Learning for Plantwide Control</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, C. Tsay, M. Mercangöz, E. A. del Rio-Chanona</span><span class="v">Computer Aided Chemical Engineering (ESCAPE34), 2024</span></div></li></ul>
+    </section>
+
+    <footer>© 2026 Maximilian Bloor</footer>
+  </main>
+</div>
 </body>
 </html>
