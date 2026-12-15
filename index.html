@@ -44,7 +44,11 @@
   #dag .e.pol { stroke:var(--accent); stroke-opacity:.9; stroke-width:1.1; }
   #dag .n { stroke:currentColor; stroke-width:.7; fill:var(--accent); opacity:0; transform-box:fill-box; transform-origin:center; }
   #dag .lbl { font:italic 11px "Latin Modern Math","STIX Two Math","Cambria Math",Georgia,serif; fill:currentColor; opacity:.6; }
-  @media (max-width: 1360px) { #dag { display:none; } }
+  @media (max-width: 1360px) {
+    #dag { top:auto; left:0; right:0; bottom:0; width:auto; height:58px; padding:7px 16px 7px 30px; border-top:1px solid var(--rule);
+           background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); z-index:5; }
+    body { padding-bottom:58px; }
+  }
   .exp { list-style:none; padding:0; margin:0; }
   .exp li { display:flex; gap:20px; padding:8px 0; border-bottom:1px solid var(--rule); }
   .exp .d { flex:0 0 150px; white-space:nowrap; color:var(--muted); font-weight:600; font-size:.9rem; padding-top:1px; }
@@ -97,7 +101,7 @@
 
     <section>
       <h2>News</h2>
-      <ul class="news"><li><span class="d">Dec 2026</span><span>Three NeurIPS workshop papers: <b>Best Paper</b> for <a href="https://openreview.net/forum?id=nv6T9D5oki">CaLMBO</a> at ML4Molecules, an oral spotlight for <a href="https://openreview.net/forum?id=CVtyk1q9mB">HGPQ</a> at RL4XS, and a <a href="https://openreview.net/forum?id=j2C7umuMBy">PhysBO</a> poster at Sim2Sci.</span></li><li><span class="d">Nov 2026</span><span>Two talks at the AIChE Annual Meeting, Minneapolis: <a href="https://arxiv.org/abs/2611.21249">HGPQ</a> and <a href="https://arxiv.org/abs/2605.14741">goal-space planning for demand response</a>.</span></li><li><span class="d">Aug 2026</span><span>Talk at the IFAC World Congress, Busan; <a href="https://arxiv.org/abs/2605.14741">paper</a> selected as an <b>IFAC Young Author Award finalist</b>.</span></li><li><span class="d">Jun 2026</span><span>Poster at ESCAPE36, Sheffield.</span></li><li><span class="d">Jan 2026</span><span>Talk on <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at the Control &amp; Optimization Seminar, Imperial.</span></li><li><span class="d">Nov 2025</span><span>Oral on <a href="https://doi.org/10.1021/acs.iecr.4c03233">control-informed RL</a> and poster on <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at AIChE, Boston.</span></li><li><span class="d">Aug 2025</span><span>Presented <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at the Reinforcement Learning Conference, Edmonton.</span></li><li><span class="d">Jul 2025</span><span>Two papers at ESCAPE35, Ghent: <a href="https://doi.org/10.69997/sct.126649">GP Q-learning subset selection</a> and <a href="https://doi.org/10.69997/sct.161830">MORL4PC</a>.</span></li><li><span class="d">2023</span><span><b>2nd place</b> in the EURECHA Student Contest Problem; presented at the CAPE Forum, Lisbon (<a href="https://github.com/MaximilianB2/EURECHA23">code</a>).</span></li></ul>
+      <ul class="news"><li><span class="d">Dec 2026</span><span>Three NeurIPS workshop papers: <b>Best Paper</b> for <a href="https://openreview.net/forum?id=nv6T9D5oki">CaLMBO</a> at ML4Molecules, an oral spotlight for <a href="https://openreview.net/forum?id=CVtyk1q9mB">HGPQ</a> at RL4XS, and a <a href="https://openreview.net/forum?id=j2C7umuMBy">PhysBO</a> poster at Sim2Sci.</span></li><li><span class="d">Nov 2026</span><span>Two talks at the AIChE Annual Meeting, Minneapolis: <a href="https://arxiv.org/abs/2611.21249">HGPQ</a> and <a href="https://arxiv.org/abs/2605.14741">goal-space planning for demand response</a>.</span></li><li><span class="d">Aug 2026</span><span>Talk at the IFAC World Congress, Busan; <a href="https://arxiv.org/abs/2605.14741">paper</a> selected as an <b>IFAC Young Author Award finalist</b>.</span></li><li><span class="d">Jun 2026</span><span>Poster on <a href="https://arxiv.org/abs/2605.14741">goal-space planning for demand response</a> at ESCAPE36, Sheffield.</span></li><li><span class="d">Jan 2026</span><span>Talk on <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at the Control &amp; Optimization Seminar, Imperial.</span></li><li><span class="d">Nov 2025</span><span>Oral on <a href="https://doi.org/10.1021/acs.iecr.4c03233">control-informed RL</a> and poster on <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at AIChE, Boston.</span></li><li><span class="d">Aug 2025</span><span>Presented <a href="https://openreview.net/forum?id=i9VYBEhX5z">GP Q-learning</a> at the Reinforcement Learning Conference, Edmonton.</span></li><li><span class="d">Jul 2025</span><span>Two papers at ESCAPE35, Ghent: <a href="https://doi.org/10.69997/sct.126649">GP Q-learning subset selection</a> and <a href="https://doi.org/10.69997/sct.161830">MORL4PC</a>.</span></li><li><span class="d">2023</span><span><b>2nd place</b> in the EURECHA Student Contest Problem; presented at the CAPE Forum, Lisbon (<a href="https://github.com/MaximilianB2/EURECHA23">code</a>).</span></li></ul>
     </section>
 
     <section>
@@ -154,23 +158,31 @@
   levels.forEach(lv => { const vs = lv.map(n => n.val), a = Math.min(...vs), b = Math.max(...vs); lv.forEach(n => n.t = lv.length === 1 ? 1 : (n.val - a) / (b - a || 1)); });
   let edges = [], nodes = [];
   function draw() {
-    const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
     svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pad = 10, X = n => n.w === 1 ? W / 2 : pad + 8 + n.i / (n.w - 1) * (W - 2 * pad - 16) * (0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1))) + (W - 2 * pad - 16) * (1 - (0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1)))) / 2;
-    const Y = n => 14 + n.d / (D - 1) * (H - 28);
+    const horiz = W > H;                              // sideways strip on small screens
+    const span = horiz ? H : W, len = horiz ? W : H, k = horiz ? 0.55 : 1;
+    const pad = horiz ? 2 : 10, inner = span - 2 * pad - (horiz ? 4 : 16);
+    const across = n => { if (n.w === 1) return span / 2; const s = 0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1));
+      return span / 2 + (n.i / (n.w - 1) - 0.5) * inner * s; };
+    const along = n => (horiz ? 6 : 14) + n.d / (D - 1) * (len - (horiz ? 12 : 28));
+    const X = n => horiz ? along(n) : across(n), Y = n => horiz ? across(n) : along(n);
     edges = []; nodes = [];
-    all.forEach(n => n.kids.forEach(k => {
-      const x1 = X(n), y1 = Y(n), x2 = X(k), y2 = Y(k), my = (y1 + y2) / 2, onP = pol.has(n.d + ':' + n.i + '>' + k.i);
-      edges.push([mk('path', { class: 'e' + (onP ? ' pol' : ''), d: `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`, pathLength: 1 }), k.d]);
+    all.forEach(n => n.kids.forEach(c => {
+      const x1 = X(n), y1 = Y(n), x2 = X(c), y2 = Y(c), onP = pol.has(n.d + ':' + n.i + '>' + c.i);
+      const d = horiz ? `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`
+                      : `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;
+      edges.push([mk('path', { class: 'e' + (onP ? ' pol' : ''), d, pathLength: 1 }), c.d]);
     }));
     all.forEach(n => {
-      const t = n.t, r = 1.6 + 2.2 * t, x = X(n), y = Y(n);
+      const t = n.t, r = (1.6 + 2.2 * t) * k, x = X(n), y = Y(n);
       const e = n.dec && n.d < D - 1 ? mk('rect', { class: 'n', x: x - r, y: y - r, width: 2 * r, height: 2 * r })
                                      : mk('circle', { class: 'n', cx: x, cy: y, r });
       e.style.fillOpacity = 0.04 + 0.96 * t ** 1.5; e.style.strokeOpacity = 0.15 + 0.45 * (1 - t);
       nodes.push([e, n.d]);
     });
-    const a = mk('text', { class: 'lbl', x: W / 2 + 10, y: 10 }); a.textContent = 's₀';
+    const a = horiz ? mk('text', { class: 'lbl', x: -16, y: H / 2 + 4 }) : mk('text', { class: 'lbl', x: W / 2 + 10, y: 10 });
+    a.textContent = 's₀';
     update();
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
