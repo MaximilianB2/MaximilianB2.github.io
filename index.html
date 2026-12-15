@@ -44,11 +44,19 @@
   #dag .e.pol { stroke:var(--accent); stroke-opacity:.9; stroke-width:1.1; }
   #dag .n { stroke:currentColor; stroke-width:.7; fill:var(--accent); opacity:0; transform-box:fill-box; transform-origin:center; }
   #dag .lbl { font:italic 11px "Latin Modern Math","STIX Two Math","Cambria Math",Georgia,serif; fill:currentColor; opacity:.6; }
-  @media (max-width: 1360px) {
-    #dag { top:0; bottom:0; left:0; right:0; width:auto; padding:48px 28px; opacity:.13; z-index:0; }
-    .wrap { position:relative; z-index:1; }
-  }
   .pubs li > div { min-width:0; overflow-wrap:anywhere; }
+  .avatar { position:relative; }
+  .avtree { display:none; }
+  @media (max-width: 1360px) {
+    #dag { display:none; }
+    .avatar { width:min(300px, 100%); height:230px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
+    .avtree { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible; color:var(--ink); pointer-events:none; }
+    .avatar img { position:relative; z-index:1; margin:0 !important; box-shadow:0 0 0 5px var(--bg); }
+    .avtree .e { fill:none; stroke:currentColor; stroke-width:.6; stroke-opacity:.16; }
+    .avtree .n { fill:var(--accent); stroke:none; }
+    .avtree .tr { fill:none; stroke:var(--accent); stroke-width:1.3; stroke-linecap:round; }
+    .avtree .ag { fill:var(--accent); } .avtree .halo { fill:var(--accent); opacity:.18; }
+  }
   .exp { list-style:none; padding:0; margin:0; }
   .exp li { display:flex; gap:20px; padding:8px 0; border-bottom:1px solid var(--rule); }
   .exp .d { flex:0 0 150px; white-space:nowrap; color:var(--muted); font-weight:600; font-size:.9rem; padding-top:1px; }
@@ -64,7 +72,7 @@
 <body>
 <div class="wrap">
   <header>
-    <img src="assets/max.jpg" alt="Maximilian Bloor">
+    <div class="avatar"><svg class="avtree" aria-hidden="true"></svg><img src="assets/max.jpg" alt="Maximilian Bloor"></div>
     <h1>Maximilian Bloor</h1>
     <p>PhD Candidate<br>Imperial College London</p>
     <ul class="links">
@@ -157,43 +165,81 @@
   const all = levels.flat();
   levels.forEach(lv => { const vs = lv.map(n => n.val), a = Math.min(...vs), b = Math.max(...vs); lv.forEach(n => n.t = lv.length === 1 ? 1 : (n.val - a) / (b - a || 1)); });
   let edges = [], nodes = [];
+  const cl = v => Math.min(1, Math.max(0, v)), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 1361px)');
+
+  // ---- desktop: tree down the right side, drawn as you scroll ----
   function draw() {
-    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const horiz = W > H;                              // sideways strip on small screens
-    const span = horiz ? H : W, len = horiz ? W : H, k = horiz ? 0.55 : 1;
-    const pad = horiz ? 2 : 10, inner = span - 2 * pad - (horiz ? 4 : 16);
-    const across = n => { if (n.w === 1) return span / 2; const s = 0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1));
-      return span / 2 + (n.i / (n.w - 1) - 0.5) * inner * s; };
-    const along = n => (horiz ? 6 : 14) + n.d / (D - 1) * (len - (horiz ? 12 : 28));
-    const X = n => horiz ? along(n) : across(n), Y = n => horiz ? across(n) : along(n);
-    edges = []; nodes = [];
+    const W = svg.clientWidth, H = svg.clientHeight; svg.innerHTML = ''; edges = []; nodes = [];
+    if (!wide.matches || !W || !H) return;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const across = n => { if (n.w === 1) return W / 2; const s = 0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1)); return W / 2 + (n.i / (n.w - 1) - 0.5) * (W - 36) * s; };
+    const X = across, Y = n => 14 + n.d / (D - 1) * (H - 28);
     all.forEach(n => n.kids.forEach(c => {
       const x1 = X(n), y1 = Y(n), x2 = X(c), y2 = Y(c), onP = pol.has(n.d + ':' + n.i + '>' + c.i);
-      const d = horiz ? `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`
-                      : `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;
-      edges.push([mk('path', { class: 'e' + (onP ? ' pol' : ''), d, pathLength: 1 }), c.d]);
+      edges.push([mk('path', { class: 'e' + (onP ? ' pol' : ''), d: `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`, pathLength: 1 }), c.d]);
     }));
     all.forEach(n => {
-      const t = n.t, r = (1.6 + 2.2 * t) * k, x = X(n), y = Y(n);
-      const e = n.dec && n.d < D - 1 ? mk('rect', { class: 'n', x: x - r, y: y - r, width: 2 * r, height: 2 * r })
-                                     : mk('circle', { class: 'n', cx: x, cy: y, r });
+      const t = n.t, r = 1.6 + 2.2 * t, x = X(n), y = Y(n);
+      const e = n.dec && n.d < D - 1 ? mk('rect', { class: 'n', x: x - r, y: y - r, width: 2 * r, height: 2 * r }) : mk('circle', { class: 'n', cx: x, cy: y, r });
       e.style.fillOpacity = 0.04 + 0.96 * t ** 1.5; e.style.strokeOpacity = 0.15 + 0.45 * (1 - t);
       nodes.push([e, n.d]);
     });
-    const a = horiz ? mk('text', { class: 'lbl', x: -16, y: H / 2 + 4 }) : mk('text', { class: 'lbl', x: W / 2 + 10, y: 10 });
-    a.textContent = 's₀';
+    mk('text', { class: 'lbl', x: W / 2 + 10, y: 10 }).textContent = 's₀';
     update();
   }
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function update() {
-    const m = document.documentElement.scrollHeight - innerHeight, p = reduce || m <= 0 ? 1 : Math.min(1, Math.max(0, scrollY / m));
-    const q = p * (D - 1), cl = v => Math.min(1, Math.max(0, v));
-    edges.forEach(([e, d]) => e.style.strokeDashoffset = (1 - cl(q - (d - 1))).toFixed(3));   // edge into level d draws as q goes d-1 -> d
+    if (!edges.length) return;
+    const m = document.documentElement.scrollHeight - innerHeight, q = (reduce || m <= 0 ? 1 : cl(scrollY / m)) * (D - 1);
+    edges.forEach(([e, d]) => e.style.strokeDashoffset = (1 - cl(q - (d - 1))).toFixed(3));
     nodes.forEach(([e, d]) => { const s = cl((q - d) * 3 + 1); e.style.opacity = s; e.style.transform = `scale(${(0.3 + 0.7 * s).toFixed(3)})`; });
   }
   let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  addEventListener('resize', draw); draw();
+
+  // ---- small screens: an agent traversing the tree behind the profile photo ----
+  const av = document.querySelector('.avtree'), AD = 9, avAll = all.filter(n => n.d < AD);
+  let avX, avY, run = null, visible = true, gen = 0;
+  const amk = (t, a = {}, parent = av) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+  const curve = (a, b) => `M${avX(a)} ${avY(a)}C${avX(a)} ${(avY(a) + avY(b)) / 2} ${avX(b)} ${(avY(a) + avY(b)) / 2} ${avX(b)} ${avY(b)}`;
+  function drawAvatar() {
+    av.innerHTML = ''; run = null;
+    const W = av.clientWidth, H = av.clientHeight; if (wide.matches || !W || !H) return;
+    av.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    avX = n => n.w === 1 ? W / 2 : W / 2 + (n.i / (n.w - 1) - 0.5) * (W - 20) * (0.45 + 0.55 * Math.min(1, (n.w - 1) / (MAXW - 1)));
+    avY = n => 10 + n.d / (AD - 1) * (H - 20);
+    avAll.forEach(n => n.kids.filter(c => c.d < AD).forEach(c => amk('path', { class: 'e', d: curve(n, c) })));
+    avAll.forEach(n => { const r = 1.1 + 1.5 * n.t, x = avX(n), y = avY(n), o = 0.12 + 0.4 * n.t ** 1.5;
+      const e = n.dec ? amk('rect', { class: 'n', x: x - r, y: y - r, width: 2 * r, height: 2 * r }) : amk('circle', { class: 'n', cx: x, cy: y, r }); e.style.fillOpacity = o; });
+    newRun(); const my = ++gen; if (reduce) { run.seg = run.trails.length; run.u = 1; renderRun(); } else requestAnimationFrame(now => step(now, my));
+  }
+  function newRun() {                                // ε-greedy at decisions, sampled outcome at chance nodes
+    const path = [levels[0][0]];
+    while (path.length < AD) { const n = path[path.length - 1]; path.push(n.dec && Math.random() < 0.85 ? n.best : n.kids[Math.floor(Math.random() * n.kids.length)]); }
+    if (run && run.g) run.g.remove();
+    const g = amk('g'), trails = path.slice(1).map((c, j) => { const e = amk('path', { class: 'tr', d: curve(path[j], c) }, g); const L = e.getTotalLength(); e.style.strokeDasharray = L; e.style.strokeDashoffset = L; return [e, L]; });
+    const halo = amk('circle', { class: 'halo', r: 7 }, g), ag = amk('circle', { class: 'ag', r: 3 }, g);
+    run = { path, g, trails, halo, ag, seg: 0, u: 0, t: performance.now(), hold: 0 };
+  }
+  function renderRun() {
+    const { trails, seg, u, ag, halo } = run;
+    trails.forEach(([e, L], j) => e.style.strokeDashoffset = j < seg ? 0 : j === seg ? L * (1 - u) : L);
+    const [e, L] = trails[Math.min(seg, trails.length - 1)], pt = e.getPointAtLength(L * (seg < trails.length ? u : 1));
+    ag.setAttribute('cx', pt.x); ag.setAttribute('cy', pt.y); halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+  }
+  const SEG = 520, HOLD = 900, FADE = 700;
+  function step(now, my) {
+    if (!run || wide.matches || my !== gen) return;
+    const next = () => requestAnimationFrame(t => step(t, my));
+    if (!visible || document.hidden) { run.t = now; return next(); }
+    const dt = now - run.t; run.t = now;
+    if (run.seg < run.trails.length) { run.u += dt / SEG; if (run.u >= 1) { run.seg++; run.u = run.seg < run.trails.length ? run.u - 1 : 1; } }
+    else { run.hold += dt; run.g.style.opacity = 1 - cl((run.hold - HOLD) / FADE); if (run.hold > HOLD + FADE) newRun(); }
+    renderRun(); next();
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => visible = es[0].isIntersecting).observe(av);
+
+  const drawAll = () => { draw(); drawAvatar(); };
+  let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; drawAll(); } }); drawAll();
 })();
 </script>
 </body>
