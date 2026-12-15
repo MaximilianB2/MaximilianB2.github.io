@@ -45,10 +45,10 @@
   #dag .n { stroke:currentColor; stroke-width:.7; fill:var(--accent); opacity:0; transform-box:fill-box; transform-origin:center; }
   #dag .lbl { font:italic 11px "Latin Modern Math","STIX Two Math","Cambria Math",Georgia,serif; fill:currentColor; opacity:.6; }
   @media (max-width: 1360px) {
-    #dag { top:auto; left:0; right:0; bottom:0; width:auto; height:58px; padding:7px 16px 7px 30px; border-top:1px solid var(--rule);
-           background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); z-index:5; }
-    body { padding-bottom:58px; }
+    #dag { top:0; bottom:0; left:0; right:0; width:auto; padding:48px 28px; opacity:.13; z-index:0; }
+    .wrap { position:relative; z-index:1; }
   }
+  .pubs li > div { min-width:0; overflow-wrap:anywhere; }
   .exp { list-style:none; padding:0; margin:0; }
   .exp li { display:flex; gap:20px; padding:8px 0; border-bottom:1px solid var(--rule); }
   .exp .d { flex:0 0 150px; white-space:nowrap; color:var(--muted); font-weight:600; font-size:.9rem; padding-top:1px; }
