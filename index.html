@@ -32,12 +32,25 @@
   .pubs .t { font-weight:600; display:block; } .pubs .a { display:block; color:var(--muted); font-size:.92rem; }
   .pubs .v { font-style:italic; color:var(--muted); font-size:.92rem; }
   .pl { font-size:.78rem; border:1px solid var(--accent); border-radius:4px; padding:0 6px; margin-left:8px; }
-  .pubs .v { display:block; } .meta { margin-top:5px; } .meta .award { margin:0 2px 0 0; }
+  .pubs .v { display:block; } .meta { margin-top:5px; } .meta .award { margin:0 2px 0 0; } .meta .pl { margin:0 6px 0 0; } .meta .award + .pl { margin-left:6px; }
   .students h3 { font-size:.95rem; font-weight:600; color:var(--muted); margin:14px 0 6px; }
   .students ul { list-style:none; padding:0; margin:0; }
   .students li { padding:4px 0; font-size:.95rem; }
   .students .lvl { display:inline-block; min-width:52px; font-size:.72rem; font-weight:700; color:var(--accent); background:var(--badge); border-radius:4px; padding:1px 6px; margin-right:10px; text-align:center; }
   .students .p { color:var(--muted); }
+  #dag { position:fixed; top:36px; bottom:36px; right:36px; width:150px; pointer-events:none; color:var(--ink); }
+  #dag svg { width:100%; height:100%; overflow:visible; display:block; }
+  #dag .e { fill:none; stroke:currentColor; stroke-width:.6; stroke-opacity:.22; stroke-dasharray:1; stroke-dashoffset:1; }
+  #dag .e.pol { stroke:var(--accent); stroke-opacity:.9; stroke-width:1.1; }
+  #dag .n { stroke:currentColor; stroke-width:.7; fill:var(--accent); opacity:0; transform-box:fill-box; transform-origin:center; }
+  #dag .lbl { font:italic 11px "Latin Modern Math","STIX Two Math","Cambria Math",Georgia,serif; fill:currentColor; opacity:.6; }
+  @media (max-width: 1360px) { #dag { display:none; } }
+  .exp { list-style:none; padding:0; margin:0; }
+  .exp li { display:flex; gap:20px; padding:8px 0; border-bottom:1px solid var(--rule); }
+  .exp .d { flex:0 0 150px; white-space:nowrap; color:var(--muted); font-weight:600; font-size:.9rem; padding-top:1px; }
+  .exp .r { font-weight:600; display:block; } .exp .o { color:var(--muted); font-size:.92rem; display:block; }
+  .exp .x { font-size:.92rem; display:block; margin-top:2px; }
+  @media (max-width: 600px) { .exp li { flex-direction:column; gap:2px; } .exp .d { flex:none; } }
   .award { display:inline-block; margin-top:4px; font-size:.8rem; font-weight:600; color:#8a5a00; background:#fff4d6; border-radius:4px; padding:1px 8px; }
   @media (prefers-color-scheme: dark) { .award { color:#f5c451; background:#3a3018; } }
   .pl:hover { background:var(--accent); color:var(--bg); text-decoration:none; }
@@ -72,8 +85,8 @@
         My thesis, <em>Control and Optimisation of Uncertain Chemical Processes</em>, is advised by
         <a href="https://www.optimlpse.co.uk/">Dr. Antonio del Rio-Chanona</a> and
         <a href="https://www.doc.ic.ac.uk/~ctsay/group/">Dr. Calvin Tsay</a>.
-        I also maintain <a href="https://github.com/MaximilianB2/pc-gym">PC-Gym</a>, an open-source
-        library for benchmarking RL on process-control problems.
+        I also maintain <a href="https://maximilianb2.github.io/pc-gym/">PC-Gym</a>, an open-source
+        library for benchmarking RL on process-control problems (<a href="https://github.com/MaximilianB2/pc-gym">GitHub</a>).
       </p>
       <p>
         Previously I did an MSc (Distinction) at Imperial and a BEng (1st) at Edinburgh, with research
@@ -88,8 +101,13 @@
     </section>
 
     <section>
+      <h2>Experience</h2>
+      <ul class="exp"><li><span class="d">Oct 2025 – Jan 2026</span><div><span class="r">Machine Learning Research Intern</span><span class="o">Secondmind, Cambridge, UK</span><span class="x">Scalable batch Bayesian optimisation for high-dimensional design problems (<a href="https://arxiv.org/abs/2606.30228">B3O</a>).</span></div></li><li><span class="d">Sep 2025</span><div><span class="r">Visiting Researcher</span><span class="o">CrossnoKaye, Santa Barbara, USA</span><span class="x">Deployed offline RL for industrial refrigeration control.</span></div></li><li><span class="d">Jun – Aug 2025</span><div><span class="r">Visiting Researcher</span><span class="o">Alberta Machine Intelligence Institute (Amii), University of Alberta, Edmonton, Canada</span><span class="x">Hosted by <a href="https://marthawhite.ca/">Martha White</a>. Model-based RL for demand response (<a href="https://arxiv.org/abs/2605.14741">IFAC Young Author Award finalist</a>); Amii Career Accelerator Program.</span></div></li><li><span class="d">Jun – Sep 2022</span><div><span class="r">Process Engineering Intern</span><span class="o">SLR Consulting, Edinburgh, UK</span><span class="x">Feedstock market analysis and technical due-diligence reports.</span></div></li></ul>
+    </section>
+
+    <section>
       <h2>Publications</h2>
-      <ul class="pubs"><li><span class="badge">RL4XS</span><div><span class="t">Heteroscedastic Gaussian Process Q-learning for Sample-Efficient Experimentation</span><span class="a"><b>M. Bloor</b>, M. Mowbray, C. Tsay, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (RL4XS)</span><div class="meta"><span class="award">&#9733; Oral Spotlight</span> <a class="pl" href="https://arxiv.org/abs/2611.21249">arXiv</a> <a class="pl" href="https://openreview.net/forum?id=CVtyk1q9mB">OpenReview</a></div></div></li><li><span class="badge">ML4MOL</span><div><span class="t">CaLMBO: Candidate Selection with Language Models for Bayesian Optimization in Closed-Loop Scientific Experiment Design</span><span class="a">E. Pajak, <b>M. Bloor</b>, L. M. Helleckes, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (ML4Molecules)</span><div class="meta"><span class="award">&#9733; Best Paper Award</span> <a class="pl" href="https://openreview.net/forum?id=nv6T9D5oki">OpenReview</a></div></div></li><li><span class="badge">SIM2SCI</span><div><span class="t">PhysBO: Learning Where the Physics is Right for Bayesian Optimization</span><span class="a"><b>M. Bloor</b>, M. Marsh, C. Tsay, B. Chachuat, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (Sim2Sci)</span><div class="meta"><a class="pl" style="margin-left:0" href="https://openreview.net/forum?id=j2C7umuMBy">OpenReview</a></div></div></li><li><span class="badge">IFAC WC</span><div><span class="t">Addressing Terminal Constraints in Data-Driven Demand Response Scheduling</span><span class="a"><b>M. Bloor</b>, M. White, E. A. del Rio-Chanona, C. Tsay</span><span class="v">IFAC World Congress, 2026</span><div class="meta"><span class="award">&#9733; IFAC Young Author Award Finalist</span> <a class="pl" href="https://arxiv.org/abs/2605.14741">arXiv</a></div></div></li><li><span class="badge">C&amp;CE</span><div><span class="t">A Survey and Tutorial of Reinforcement Learning Methods in Process Systems Engineering</span><span class="a"><b>M. Bloor</b>, M. Mowbray, E. A. del Rio-Chanona, C. Tsay</span><span class="v">Computers &amp; Chemical Engineering, 2025</span></div></li><li><span class="badge">I&amp;ECR</span><div><span class="t">Control-Informed Reinforcement Learning for Chemical Processes</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Industrial &amp; Engineering Chemistry Research, 2025</span></div></li><li><span class="badge">C&amp;CE</span><div><span class="t">PC-Gym: Benchmark Environments for Process Control Problems</span><span class="a"><b>M. Bloor</b>, J. Torraca, I. O. Sandoval, A. Ahmed, M. White, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Computers &amp; Chemical Engineering, 2025</span><div class="meta"><a class="pl" style="margin-left:0" href="https://github.com/MaximilianB2/pc-gym">code</a></div></div></li><li><span class="badge">RLC</span><div><span class="t">Gaussian Process Q-Learning for Finite-Horizon Markov Decision Processes</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Reinforcement Learning Conference, 2025</span></div></li><li><span class="badge">DYCOPS</span><div><span class="t">Hierarchical RL-MPC for Demand Response Scheduling</span><span class="a"><b>M. Bloor</b>, E. A. del Rio-Chanona, C. Tsay</span><span class="v">IFAC-PapersOnLine (DYCOPS), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">A Subset Selection Strategy for Gaussian Process Q-Learning of Process Optimization and Control</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">MORL4PC: Multi-Objective Reinforcement Learning for Process Control</span><span class="a">N. Kotecha, <b>M. Bloor</b>, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span></div></li><li><span class="badge">ESCAPE</span><div><span class="t">Hierarchical Reinforcement Learning for Plantwide Control</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, C. Tsay, M. Mercangöz, E. A. del Rio-Chanona</span><span class="v">Computer Aided Chemical Engineering (ESCAPE34), 2024</span></div></li></ul>
+      <ul class="pubs"><li><span class="badge">RL4XS</span><div><span class="t">Heteroscedastic Gaussian Process Q-learning for Sample-Efficient Experimentation</span><span class="a"><b>M. Bloor</b>, M. Mowbray, C. Tsay, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (RL4XS)</span><div class="meta"><span class="award">&#9733; Oral Spotlight</span><a class="pl" href="https://arxiv.org/abs/2611.21249">arXiv</a><a class="pl" href="https://openreview.net/forum?id=CVtyk1q9mB">OpenReview</a></div></div></li><li><span class="badge">ML4MOL</span><div><span class="t">CaLMBO: Candidate Selection with Language Models for Bayesian Optimization in Closed-Loop Scientific Experiment Design</span><span class="a">E. Pajak, <b>M. Bloor</b>, L. M. Helleckes, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (ML4Molecules)</span><div class="meta"><span class="award">&#9733; Best Paper Award</span><a class="pl" href="https://openreview.net/forum?id=nv6T9D5oki">OpenReview</a></div></div></li><li><span class="badge">SIM2SCI</span><div><span class="t">PhysBO: Learning Where the Physics is Right for Bayesian Optimization</span><span class="a"><b>M. Bloor</b>, M. Marsh, C. Tsay, B. Chachuat, E. A. del Rio-Chanona</span><span class="v">NeurIPS 2026 Workshop (Sim2Sci)</span><div class="meta"><a class="pl" href="https://openreview.net/forum?id=j2C7umuMBy">OpenReview</a></div></div></li><li><span class="badge">IFAC WC</span><div><span class="t">Addressing Terminal Constraints in Data-Driven Demand Response Scheduling</span><span class="a"><b>M. Bloor</b>, M. White, E. A. del Rio-Chanona, C. Tsay</span><span class="v">IFAC World Congress, 2026</span><div class="meta"><span class="award">&#9733; IFAC Young Author Award Finalist</span><a class="pl" href="https://arxiv.org/abs/2605.14741">arXiv</a></div></div></li><li><span class="badge">C&amp;CE</span><div><span class="t">A Survey and Tutorial of Reinforcement Learning Methods in Process Systems Engineering</span><span class="a"><b>M. Bloor</b>, M. Mowbray, E. A. del Rio-Chanona, C. Tsay</span><span class="v">Computers &amp; Chemical Engineering, 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.1016/j.compchemeng.2025.109515">paper</a><a class="pl" href="https://arxiv.org/abs/2510.24272">arXiv</a></div></div></li><li><span class="badge">I&amp;ECR</span><div><span class="t">Control-Informed Reinforcement Learning for Chemical Processes</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Industrial &amp; Engineering Chemistry Research, 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.1021/acs.iecr.4c03233">paper</a><a class="pl" href="https://arxiv.org/abs/2408.13566">arXiv</a></div></div></li><li><span class="badge">C&amp;CE</span><div><span class="t">PC-Gym: Benchmark Environments for Process Control Problems</span><span class="a"><b>M. Bloor</b>, J. Torraca, I. O. Sandoval, A. Ahmed, M. White, M. Mercangöz, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Computers &amp; Chemical Engineering, 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.1016/j.compchemeng.2025.109363">paper</a><a class="pl" href="https://arxiv.org/abs/2410.22093">arXiv</a><a class="pl" href="https://github.com/MaximilianB2/pc-gym">code</a><a class="pl" href="https://maximilianb2.github.io/pc-gym/">docs</a></div></div></li><li><span class="badge">RLC</span><div><span class="t">Gaussian Process Q-Learning for Finite-Horizon Markov Decision Processes</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Reinforcement Learning Conference, 2025</span><div class="meta"><a class="pl" href="https://openreview.net/forum?id=i9VYBEhX5z">OpenReview</a></div></div></li><li><span class="badge">DYCOPS</span><div><span class="t">Hierarchical RL-MPC for Demand Response Scheduling</span><span class="a"><b>M. Bloor</b>, E. A. del Rio-Chanona, C. Tsay</span><span class="v">IFAC-PapersOnLine (DYCOPS), 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.1016/j.ifacol.2025.07.150">paper</a><a class="pl" href="https://arxiv.org/abs/2502.13714">arXiv</a></div></div></li><li><span class="badge">ESCAPE</span><div><span class="t">A Subset Selection Strategy for Gaussian Process Q-Learning of Process Optimization and Control</span><span class="a"><b>M. Bloor</b>, T. Savage, C. Tsay, E. A. del Rio-Chanona, M. Mowbray</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.69997/sct.126649">paper</a></div></div></li><li><span class="badge">ESCAPE</span><div><span class="t">MORL4PC: Multi-Objective Reinforcement Learning for Process Control</span><span class="a">N. Kotecha, <b>M. Bloor</b>, C. Tsay, E. A. del Rio-Chanona</span><span class="v">Systems and Control Transactions (ESCAPE35), 2025</span><div class="meta"><a class="pl" href="https://doi.org/10.69997/sct.161830">paper</a></div></div></li><li><span class="badge">ESCAPE</span><div><span class="t">Hierarchical Reinforcement Learning for Plantwide Control</span><span class="a"><b>M. Bloor</b>, A. Ahmed, N. Kotecha, C. Tsay, M. Mercangöz, E. A. del Rio-Chanona</span><span class="v">Computer Aided Chemical Engineering (ESCAPE34), 2024</span><div class="meta"><a class="pl" href="https://doi.org/10.1016/b978-0-443-28824-1.50274-x">paper</a><a class="pl" href="https://github.com/MaximilianB2/HRL-PWC">code</a></div></div></li></ul>
     </section>
 
     <section class="students">
@@ -100,5 +118,66 @@
     <footer>© 2026 Maximilian Bloor</footer>
   </main>
 </div>
+<aside id="dag" aria-hidden="true"><svg></svg></aside>
+<script>
+(() => {
+  // A decision DAG under uncertainty: squares = decisions (max), circles = chance nodes (expectation).
+  const NS = 'http://www.w3.org/2000/svg', el = document.getElementById('dag'), svg = el.querySelector('svg');
+  const mk = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const D = 13, MAXW = 7, widths = Array.from({ length: D }, (_, d) => Math.min(d + 1, MAXW));
+  const levels = widths.map((w, d) => Array.from({ length: w }, (_, i) => ({ d, i, w, kids: [], dec: d % 2 === 0 })));
+  levels.forEach((lv, d) => { if (d === D - 1) return; const nx = levels[d + 1];
+    lv.forEach(n => {                              // connect to 2–3 nearby children (recombining, so it's a DAG)
+      const c = n.w === 1 ? 0 : n.i / (n.w - 1) * (nx.length - 1), base = Math.floor(c);
+      const set = new Set([base, Math.min(nx.length - 1, base + 1)]);
+      if (rnd() < 0.45) set.add(Math.max(0, Math.min(nx.length - 1, base + (rnd() < 0.5 ? -1 : 2))));
+      n.kids = [...set].sort((a, b) => a - b).map(j => nx[j]);
+    });
+    nx.forEach((c, j) => { if (!lv.some(n => n.kids.includes(c))) lv[Math.min(lv.length - 1, j)].kids.push(c); });
+  });
+  levels[D - 1].forEach(n => n.val = rnd() ** 1.6);  // terminal rewards
+  for (let d = D - 2; d >= 0; d--) levels[d].forEach(n => {  // expectimax backup
+    const v = n.kids.map(k => k.val);
+    n.val = n.dec ? Math.max(...v) : v.reduce((a, b) => a + b, 0) / v.length;
+    n.best = n.dec ? n.kids[v.indexOf(n.val)] : null;
+  });
+  const pol = new Set(), stack = [levels[0][0]];    // optimal-policy subgraph
+  while (stack.length) { const n = stack.pop(); if (n.onPol) continue; n.onPol = true;
+    (n.dec ? [n.best] : n.kids).filter(Boolean).forEach(k => { pol.add(n.d + ':' + n.i + '>' + k.i); stack.push(k); }); }
+  const all = levels.flat();
+  levels.forEach(lv => { const vs = lv.map(n => n.val), a = Math.min(...vs), b = Math.max(...vs); lv.forEach(n => n.t = lv.length === 1 ? 1 : (n.val - a) / (b - a || 1)); });
+  let edges = [], nodes = [];
+  function draw() {
+    const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const pad = 10, X = n => n.w === 1 ? W / 2 : pad + 8 + n.i / (n.w - 1) * (W - 2 * pad - 16) * (0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1))) + (W - 2 * pad - 16) * (1 - (0.55 + 0.45 * Math.min(1, (n.w - 1) / (MAXW - 1)))) / 2;
+    const Y = n => 14 + n.d / (D - 1) * (H - 28);
+    edges = []; nodes = [];
+    all.forEach(n => n.kids.forEach(k => {
+      const x1 = X(n), y1 = Y(n), x2 = X(k), y2 = Y(k), my = (y1 + y2) / 2, onP = pol.has(n.d + ':' + n.i + '>' + k.i);
+      edges.push([mk('path', { class: 'e' + (onP ? ' pol' : ''), d: `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`, pathLength: 1 }), k.d]);
+    }));
+    all.forEach(n => {
+      const t = n.t, r = 1.6 + 2.2 * t, x = X(n), y = Y(n);
+      const e = n.dec && n.d < D - 1 ? mk('rect', { class: 'n', x: x - r, y: y - r, width: 2 * r, height: 2 * r })
+                                     : mk('circle', { class: 'n', cx: x, cy: y, r });
+      e.style.fillOpacity = 0.04 + 0.96 * t ** 1.5; e.style.strokeOpacity = 0.15 + 0.45 * (1 - t);
+      nodes.push([e, n.d]);
+    });
+    const a = mk('text', { class: 'lbl', x: W / 2 + 10, y: 10 }); a.textContent = 's₀';
+    update();
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update() {
+    const m = document.documentElement.scrollHeight - innerHeight, p = reduce || m <= 0 ? 1 : Math.min(1, Math.max(0, scrollY / m));
+    const q = p * (D - 1), cl = v => Math.min(1, Math.max(0, v));
+    edges.forEach(([e, d]) => e.style.strokeDashoffset = (1 - cl(q - (d - 1))).toFixed(3));   // edge into level d draws as q goes d-1 -> d
+    nodes.forEach(([e, d]) => { const s = cl((q - d) * 3 + 1); e.style.opacity = s; e.style.transform = `scale(${(0.3 + 0.7 * s).toFixed(3)})`; });
+  }
+  let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+  addEventListener('resize', draw); draw();
+})();
+</script>
 </body>
 </html>
